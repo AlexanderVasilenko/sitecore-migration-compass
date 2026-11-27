@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>compass</AssemblyName>
+    <RootNamespace>Compass.Cli</RootNamespace>
+
+    <!-- Distributed as a dotnet global tool: dotnet tool install -g SitecoreMigrationCompass -->
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>compass</ToolCommandName>
+    <PackageId>SitecoreMigrationCompass</PackageId>
+    <Title>Sitecore Migration Compass</Title>
+    <Description>Migration readiness scanner for Sitecore XP/XM solutions moving to SitecoreAI (formerly XM Cloud). Static analysis of a plain checkout, no build required. Produces an evidence-backed report of the decisions a team has to make, plus a draft ADR per decision area.</Description>
+    <PackageTags>sitecore;sitecoreai;xm-cloud;migration;static-analysis;roslyn;adr;architecture;dotnet-tool</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Compass.Core\Compass.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

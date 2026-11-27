@@ -1,0 +1,17 @@
+@model Acme.Feature.Navigation.Models.MenuItem
+
+<nav class="main-menu">
+    @if (Sitecore.Context.PageMode.IsExperienceEditor)
+    {
+        using (Html.BeginEditFrame(Model.Id.ToString(), "Navigation"))
+        {
+            <span class="editor-hint">Edit menu items</span>
+        }
+    }
+    <ul>
+        @foreach (var child in Model.Children)
+        {
+            <li><a href="@child.Url">@child.NavigationTitle</a></li>
+        }
+    </ul>
+</nav>

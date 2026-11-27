@@ -1,0 +1,27 @@
+name: Bug report
+description: A wrong finding, a missed finding, or a crash
+labels: [ "bug" ]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong?
+      options:
+        - False positive (reported something that is not an issue)
+        - False negative (missed something it should report)
+        - Crash or error
+        - Report or output problem
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: The rule id, the smallest code or configuration that reproduces it, and what you expected. Please remove anything confidential.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Compass version
+      description: Output of `compass --version`

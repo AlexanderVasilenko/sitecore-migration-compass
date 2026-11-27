@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - run: dotnet restore
+
+      - run: dotnet build --no-restore --configuration Release
+
+      - run: dotnet test --no-build --configuration Release --verbosity normal
+
+      - name: Scan the sample solution
+        shell: bash
+        run: >
+          dotnet run --no-build --configuration Release --project src/Compass.Cli --
+          samples/LegacySolution
+          --out artifacts/sample-report.md
+          --json artifacts/sample-report.json
+          --adr artifacts/sample-decisions
+          --fail-on never
+
+      - name: Pack the global tool
+        run: dotnet pack src/Compass.Cli --configuration Release --output artifacts/package
+
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest'
+        with:
+          name: compass-${{ github.sha }}
+          path: artifacts/

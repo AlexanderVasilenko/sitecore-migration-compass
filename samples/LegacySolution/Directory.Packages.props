@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Sitecore.Kernel" Version="10.4.0" />
+    <PackageVersion Include="Sitecore.Mvc" Version="10.4.0" />
+    <PackageVersion Include="Sitecore.Analytics" Version="10.4.0" />
+    <PackageVersion Include="Sitecore.XConnect" Version="10.4.0" />
+    <PackageVersion Include="Sitecore.ExperienceForms" Version="10.4.0" />
+    <PackageVersion Include="Sitecore.ContentSearch" Version="10.4.0" />
+    <PackageVersion Include="Sitecore.ContentSearch.Linq" Version="10.4.0" />
+    <PackageVersion Include="Glass.Mapper.Sc.104" Version="5.8.180" />
+  </ItemGroup>
+</Project>

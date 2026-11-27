@@ -1,0 +1,39 @@
+name: Rule proposal
+description: Propose a readiness rule, ideally from a migration you have lived through
+title: "Rule proposal: "
+labels: [ "rule-proposal" ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A Compass rule must name the decision it forces, not only the problem it finds.
+        Small, realistic examples of the code or configuration help most.
+  - type: textarea
+    id: signal
+    attributes:
+      label: What should Compass detect?
+      description: Code, configuration or package signals, with a short example.
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: Which decision does it force?
+      description: The options a team has to choose between once this is found.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Suggested severity
+      options:
+        - Blocker (a decision must exist before migration starts)
+        - Rework (effort inside a known path)
+        - Info (inventory that shapes scope)
+    validations:
+      required: true
+  - type: textarea
+    id: false-positives
+    attributes:
+      label: Likely false positives
+      description: Where would a syntax-level match be wrong, and how could the rule avoid it?

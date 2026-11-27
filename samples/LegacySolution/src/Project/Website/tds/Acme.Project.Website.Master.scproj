@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <ProjectGuid>{3B7C1E2A-5D4F-4A6B-8C9D-0E1F2A3B4C5D}</ProjectGuid>
+    <SourceDatabase>master</SourceDatabase>
+    <AssemblyName>Acme.Project.Website.Master</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <SitecoreItem Include="sitecore\layout\Layouts\Project\Acme.item">
+      <ItemDeployment>DeployOnce</ItemDeployment>
+    </SitecoreItem>
+    <SitecoreItem Include="sitecore\layout\Layouts\Project\Acme\Main Layout.item">
+      <ItemDeployment>AlwaysUpdate</ItemDeployment>
+    </SitecoreItem>
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath)\HedgehogDevelopment\SitecoreProject\v9.0\HedgehogDevelopment.SitecoreProject.targets" />
+</Project>
