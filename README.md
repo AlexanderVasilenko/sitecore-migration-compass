@@ -148,10 +148,21 @@ evidence.
 
 ## Origin
 
-Compass grew out of a SUGCON Europe 2026 talk in London on decision-driven
-systems: the idea that architecture work is healthiest when every significant
-choice is made explicitly, with evidence, and recorded. Compass applies that
-idea to the decision most Sitecore teams currently face.
+In April 2026 I gave a SUGCON Europe talk in London, *From Pages to Decisions:
+Prepare Yourself for SitecoreAI*, arguing that 2026 is the year Sitecore
+developers stop building pages and start designing decisions: a governed AI
+agent runs Signal → Context → Decision → Action → Governance → Learning,
+continuously, once SitecoreAI is live.
+
+Compass runs the first half of that same pattern, deliberately, for the
+decision most teams are stuck on before they ever get that far: what to do
+with years of customisation that has no home in SitecoreAI. A finding is a
+Signal, backed by a file and a line. Its decision area and severity are the
+Context. The decision prompt names the Decision. Compass stops there on
+purpose — this is not a call a system should make for you — and hands you the
+two pieces the talk calls Governance instead: an audit trail and
+explainability, as a draft ADR per decision area, so a person makes the call
+and it stays on record for the next one.
 
 ## Contributing
 
